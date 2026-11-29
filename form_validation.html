@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Validation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      padding: 40px 48px;
+    }
+
+    .form-container {
+      max-width: 520px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 16px;
+      font-weight: 400;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      font-size: 16px;
+      color: #111111;
+      background-color: #ffffff;
+      border: 1px solid #111111;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #555555;
+      opacity: 1;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+    }
+
+    .validation-message {
+      font-size: 16px;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    .validation-message.error {
+      color: #d93025;
+    }
+
+    .validation-message.success {
+      color: #1e8e3e;
+    }
+
+    .submit-btn {
+      margin-top: 4px;
+      width: 185px;
+      height: 42px;
+      background-color: #ffffff;
+      color: #111111;
+      font-size: 16px;
+      font-weight: 400;
+      border: 1px solid #111111;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #f5f5f5;
+    }
+
+    .submit-btn:active {
+      background-color: #eaeaea;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <form id="validationForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Example@email.com"
+          autocomplete="email"
+        />
+        <div id="emailFeedback" class="validation-message" aria-live="polite"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Your Password"
+          autocomplete="current-password"
+        />
+        <div id="passwordFeedback" class="validation-message" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("validationForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const emailFeedback = document.getElementById("emailFeedback");
+    const passwordFeedback = document.getElementById("passwordFeedback");
+
+    function validateEmail(value) {
+      const trimmed = value.trim();
+      return trimmed.length > 3 && trimmed.includes("@") && trimmed.includes(".");
+    }
+
+    function validatePassword(value) {
+      return value.length > 8;
+    }
+
+    function updateValidationUI() {
+      const emailValid = validateEmail(emailInput.value);
+      const passwordValid = validatePassword(passwordInput.value);
+
+      if (!emailValid) {
+        emailFeedback.textContent = "Make sure email is more than 3 characters and has @ and a .";
+        emailFeedback.className = "validation-message error";
+      } else {
+        emailFeedback.textContent = "";
+        emailFeedback.className = "validation-message";
+      }
+
+      if (!passwordValid) {
+        passwordFeedback.textContent = "Make sure password is more than 8 characters.";
+        passwordFeedback.className = "validation-message error";
+      } else if (emailValid && passwordValid) {
+        passwordFeedback.textContent = "All good to go!";
+        passwordFeedback.className = "validation-message success";
+      } else {
+        passwordFeedback.textContent = "";
+        passwordFeedback.className = "validation-message";
+      }
+
+      return emailValid && passwordValid;
+    }
+
+    emailInput.addEventListener("input", updateValidationUI);
+    passwordInput.addEventListener("input", updateValidationUI);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const isValid = updateValidationUI();
+      if (isValid) {
+        alert("Form submitted successfully!");
+      }
+    });
+  </script>
+</body>
+</html>
